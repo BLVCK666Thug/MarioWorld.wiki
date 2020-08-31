@@ -6,12 +6,18 @@ Decrire chaque ligne. Si c'est une fonction, expliquer la signature de la foncti
 
 ## Separation des fichiers 
 `fonctions.c`: contient la déclaration des variation et l'implementation des fonctions du jeu. 
+
 `fonctions.h`: contient les entêtes des fonctions.
+
 `main.c`: contient l'appel des fonctions.
+
 `Makefile`: contient les commandes qui seront exécutées par
 l'outil Make pour automatiser la compilation du projet .
+
 `mario.bmp`image du premier personnage "mario".
+
 `luigi.bmp`image du deuxième personnage "luigi".
+
 `smbss_intro-cartoon.mp3`music du jeu.
 
 ## fonctions.h
@@ -45,12 +51,16 @@ de type `SDL_Surface *`.
 de type `SDL_Surface *`.
 
 `SDL_Rect positionmario` est la déclaration d'une surface rectangulère en pixel dans un repere qui definie la position de `mario`.
+
 `x`,`y`(Position de haut et de bas du rectangle)
+
 `w`,`h`(la largeur et la longeur du rectangle)
 de type `SDL_Rect`.
 
 `SDL_Rect positionluigi` est la déclaration d'une surface rectangulère en pixel dans un repere qui definie la position de `luigi`.
+
 `x`,`y`(Position d'origine du rectangle par rapport à l'ecran).
+
 `w`,`h`(la largeur et la longeur du rectangle).
 de type `SDL_Rect`.
 
@@ -78,7 +88,9 @@ if(SDL_Init(SDL_INIT_VIDEO|SDL_INIT_AUDIO)!=0)
 
 ```
 Est la fonction qui initialise la librairie SDL. Elle faut qu'elle soit appeler avant toute autre fonction SDL.
-Elle a besion d'un seul paramètre qui est le flag. Dans ce cas là c'est l'initialisation video et audio définie par `SDL_INIT_VIDEO` et `SDL_INIT_AUDIO`. 
+Elle a besion d'un seul paramètre qui est le flag. Dans ce cas là c'est l'initialisation video et audio définie par `SDL_INIT_VIDEO` et 
+`SDL_INIT_AUDIO`. 
+
 Elle retourne `0` si tous va bien.
 
 ```c
@@ -148,6 +160,7 @@ music = Mix_LoadMUS("smbss_intro-cartoon.mp3");
 ```
 Est la fonction qui permet de charger un `ficher audio`(musique) dans le **poiteur** `music`.
 **De paramètre** un `ficher audio` (notre exp: `smbss_intro-cartoon.mp3`).
+
 ```c
 musicgameover = Mix_LoadMUS("smb_gameover.wav");
 
@@ -257,9 +270,12 @@ SDL_EnableKeyRepeat(10, 10);
 
 ```
 Est la fonction qui peut `activer` ou `desactiver` le taux de `répitition` du clavier.
+
 1.le **1ere paramètre** `delay` qui spécifie la longeur de la durée dont une touche doit etre appuiée avant qu'elle soit répeter.
+
 2.le **2eme paramètre** `interval` qui determine la vitesse de répitition de l'appuit de la touche.
 Les deux paramètre sont exprimés en milliseconds .
+
 En configurant le `delay` en `0`, on desactive complétement la répitition.
 
 ### La fonction `afficher()`
@@ -269,8 +285,11 @@ SDL_FillRect(screen, NULL, SDL_MapRGB(screen->format, 0, 0, 0));
 
 ```
 Est la fonction qui permet de **remplir** le rectangle avec une **couleur**.
+
 1.le **1ere parametre** definie la `distination` qu'il doit remplir.
+
 2.le **2eme parametre** definie `distination rectangle`.
+
 3.le **3eme parametre** definie le `choix du couleur`.
 
 Si la distination rectangle est `NULL`, toute la surface sera remplis de couleur.
@@ -283,13 +302,21 @@ SDL_BlitSurface(mario, NULL, screen, &positionmario);
 SDL_BlitSurface(luigi, NULL, screen, &positionluigi);
 ```
 Est la fonction qui permet de **copier** la `source` de la surface dans une `destination surface`. 
+
 -La largeur et la longeur dans la `source rectangle` determine la **taille du rectangle copier**.
+
 -Juste la position est utilisé dans la `destination rectangle` (La largeur et la longeur sont igniorées).
+
 -Si la `source` est `NULL`, la **surface entiere est copiée**. Si la `distination` est `NULL`, alors la **position de la destination (en haut et à gauche du coin) est (0,0).**
+
 -la **copie final** du rectangle est sauvgardée dans la `destination rectangle` après que tous le clipping est performé (source rectange n'est pas modifiée).
+
 1.Le *1ere parametre** est la `source`.
+
 2.Le **2eme parametre** est la `source rectangle`.
+
 3.Le **3eme parametre** est la `destination`.
+
 4.Le **4eme parametre** est la `destination rectangle`.
 
 ```c
@@ -299,6 +326,7 @@ if(gameover==1)
     }
 ```
 Est la fonction qui test si le booleen `gameover` est vrai ou pas,si oui, alors elle va passer à `SDL_BlitSurface(textgameover, NULL, screen, &positiontextgameover);`
+
 qui va copier /afficher le `textgameover` à sa position définie `positiongameover`.
 
 ```c
@@ -309,7 +337,6 @@ Est la fonction qui permet de **mettre à jour** l'écran pour qu'elle ressemble
 **De parametre** `screen` (le pointeur de la surface video qui a besion d'etre afficher ).
 
 
-
 ### La fonction `deplacer()`
 
 ```c
@@ -317,7 +344,9 @@ int done=0;
 
 ```
 Est la **déclaration** d'une variable booléenne sous le nom de `done` et on lui a donné une valeur initiale `0`. 
+
 Si la valeur est **vraie** (`1`), alors la boucle principle du jeu va **s'arreter.**
+
 Son type est `int` (Entier).
 
 
@@ -326,7 +355,9 @@ while (SDL_PollEvent(&event)
 
 ```
 C'est la boucle d'attente des evenement.
+
 Dès qu'il y a un evenement(une touche appuiée,click du souris etc ..)
+
 il va etre stocké dans la variable event.
 
 ```c
@@ -354,7 +385,9 @@ SDLK_ESCAPE:
 done=1;
 
 ```
-Dans le cas ou `SDLK_ESCAPE` est appuiée, donc la touche `ESCAPE` est appuiée, alors `done` devient vrai. pour arreter la boucle principal du jeu. 	
+Dans le cas ou `SDLK_ESCAPE` est appuiée, donc la touche `ESCAPE` est appuiée, alors `done` devient vrai. 
+
+pour arreter la boucle principal du jeu. 	
 
 ```c
 case SDLK_UP: 
@@ -365,7 +398,10 @@ if(gameover==1)
 positionmario.y--;
 
 ```
-Dans le cas de `SDLK_UP` est appuiée, donc la touch `UP`(la flesh derigée en haut)est appuiée. Alors la position de `mario` va glisser en haut.
+Dans le cas de `SDLK_UP` est appuiée, donc la touch `UP`(la flesh derigée en haut)est appuiée. 
+
+Alors la position de `mario` va glisser en haut.
+
 Dans le cas ou `gameover` est vrai la touche `SDLK_UP` s'arrete de fonctionner.
 
 ```c
@@ -377,7 +413,10 @@ if(gameover==1)
 positionmario.y++;
 
 ```
-Dans le cas de `SDLK_DOWN` est appuiée, donc la touch `DOWN`(la flesh derigée en bas)est appuiée. Alors la position de `mario` va glisser en bas.
+Dans le cas de `SDLK_DOWN` est appuiée, donc la touch `DOWN`(la flesh derigée en bas)est appuiée. 
+
+Alors la position de `mario` va glisser en bas.
+
 Dans le cas ou `gameover` est vrai la touche `SDLK_DOWN` s'arrete de fonctionner.
 
 ```c
@@ -389,7 +428,10 @@ if(gameover==1)
 positionmario.x++;
 
 ```
-Dans le cas de `SDLK_RIGHT` est appuiée, donc la touch `RIGHT`(la flesh derigée a droite)est appuiée. Alors la position de `mario` va glisser a droite.
+Dans le cas de `SDLK_RIGHT` est appuiée, donc la touch `RIGHT`(la flesh derigée a droite)est appuiée. 
+
+Alors la position de `mario` va glisser a droite.
+
 Dans le cas ou `gameover` est vrai la touche `SDLK_RIGHT` s'arrete de fonctionner.
 
 ```c
@@ -401,7 +443,10 @@ if(gameover==1)
 positionmario.x--;
 
 ```
-Dans le cas de `SDLK_LEFT` est appuiée, donc la touch `LEFT`(la flesh derigée a gauche)est appuiée. Alors la position de `mario` va glisser a gauche.
+Dans le cas de `SDLK_LEFT` est appuiée, donc la touch `LEFT`(la flesh derigée a gauche)est appuiée. 
+
+Alors la position de `mario` va glisser a gauche.
+
 Dans le cas ou `gameover` est vrai la touche `SDLK_LEFT` s'arrete de fonctionner.
 
 ```c
@@ -413,7 +458,10 @@ if(gameover==1)
 positionluigi.y--;
 
 ```
-Dans le cas de `SDLK_z` est appuiée, donc la touch `z`(la flesh derigée en haut)est appuiée. Alors la position de `luigi` va glisser en haut.
+Dans le cas de `SDLK_z` est appuiée, donc la touch `z`(la flesh derigée en haut)est appuiée. 
+
+Alors la position de `luigi` va glisser en haut.
+
 Dans le cas ou `gameover` est vrai la touche `SDLK_z` s'arrete de fonctionner.
 
 ```c 
@@ -425,7 +473,10 @@ if(gameover==1)
 positionluigi.y++;
 
 ```
-Dans le cas de `SDLK_s` est appuiée, donc la touch `s`(la flesh derigée en bas)est appuiée. Alors la position de `luigi` va glisser en bas.
+Dans le cas de `SDLK_s` est appuiée, donc la touch `s`(la flesh derigée en bas)est appuiée.
+ 
+Alors la position de `luigi` va glisser en bas.
+
 Dans le cas ou `gameover` est vrai la touche `SDLK_s` s'arrete de fonctionner.
 
 ```c
@@ -437,7 +488,10 @@ if(gameover==1)
 positionluigi.x++;
 
 ```
-Dans le cas de `SDLK_d` est appuiée, donc la touch `d`(la flesh derigée a droite)est appuiée. Alors la position de `luigi` va glisser à droite.
+Dans le cas de `SDLK_d` est appuiée, donc la touch `d`(la flesh derigée a droite)est appuiée. 
+
+Alors la position de `luigi` va glisser à droite.
+
 Dans le cas ou `gameover` est vrai la touche `SDLK_d` s'arrete de fonctionner.
 ```c
 case SDLK_q:
@@ -448,14 +502,19 @@ if(gameover==1)
 positionluigi.x--;
 
 ```
-Dans le cas de `SDLK_q` est appuiée, donc la touch `q`(la flesh derigée à gauche)est appuiée. Alors la position de `luigi` va glisser à gauche.
+Dans le cas de `SDLK_q` est appuiée, donc la touch `q`(la flesh derigée à gauche)est appuiée. 
+
+Alors la position de `luigi` va glisser à gauche.
+
 Dans le cas ou `gameover` est vrai la touche `SDLK_q` s'arrete de fonctionner.
 ```c
 if(collision(positionmario,positionluigi)==0)
 
 ```
 Est la fonction qui va tester si il ya une collision entre mario et luigi par rapport à leur positon ou non.
+
 de parametre `positionmario` et `positionluigi`.
+
 Elle retourne `0` si il n y a pas collision et `1` si il y a collision .
 
 ```c
@@ -468,11 +527,14 @@ Est la fonction qui permet d'arreter la musique du fond.
 Mix_PlayMusic(musicgameover,0);
 ```
 Est la fonction qui permet de charger de la musique .
+
 De paramètre pointeur nom de la musique`musicgameover` et le nombre de répitition (`0` dans notre cas).
 
 ### la fonction `collision(,)`
 Contient deux parametres des noms des deux surface rectangulere.
+
 Elle retourne un entier `1` ou `0`
+
 pour dire si c'est vrai ou pas .
 
 ```
@@ -484,8 +546,13 @@ pour dire si c'est vrai ou pas .
  .
 ```
 Est pour tester/valider le routour de la fonction précédante .
-On a comparaison des coordonnées de p1 et p9 par rapport à l'axe des **x** et **y**, et voir si la collision est vraie ou pas .
+
+On a comparaison des coordonnées de p1 et p9 par rapport à l'axe des **x** et **y**,
+
+et voir si la collision est vraie ou pas .
+
 Si oui, alors elle retoune `1`.
+
 Si non, elle retoune `0`.
 
 
@@ -495,13 +562,17 @@ Si non, elle retoune `0`.
 SDL_FreeSurface(mario);`
 
 ```
-Est lefonction qui permet de **vider les resources utilisées** qui sont crées par `SDL_Surface`. De paramètre `surface`, le **pointeur** `surface` qui doit etre **supprimer**.
+Est lefonction qui permet de **vider les resources utilisées** qui sont crées par `SDL_Surface`.
+ 
+De paramètre `surface`, le **pointeur** `surface` qui doit etre **supprimer**.
 
 ```c
 Mix_FreeMusic(music);
 
 ```
-Est la fonction qui permet de **libérer la memoire utilisée** par la music chargée. De paramètre `music`, le pointeur `music` qui doit etre **supprimer.** 
+Est la fonction qui permet de **libérer la memoire utilisée** par la music chargée. 
+
+De paramètre `music`, le pointeur `music` qui doit etre **supprimer.** 
 
 ```c
 TTF_CloseFont(police);
@@ -527,7 +598,9 @@ int done=0;
 
 ```
 Est la **déclaration** d'une variable booléenne sous le nom de `done`et on lui a donné une valeur initiale `0`. 
+
 Si la valeur est **vraie** (`1`), alors **la boucle principale** du jeu va s'arreter.
+
 Elle est de type `int` (Entier).
 
 ```c
@@ -536,25 +609,32 @@ while(!done)
 
 ```
 Est la l'appel à la **boucle principale** du jeu.
+
 Si done **n'est pas vrai**, alors la boucle sera **infinie.**
 
 ``` 
 done=deplacer();
 
 ```
-Est **déclarer** de la variable `done`à la fonction `déplacer();`et **l'appeler** dans la **boucle principale** du jeu `While(!done)`.
+Est **déclarer** de la variable `done`à la fonction `déplacer();`
+
+et **l'appeler** dans la **boucle principale** du jeu `While(!done)`.
 
 ```
 afficher();
 
 ```
-Est **l'appel** de la fonction `afficher();` dans **la boucle principale** du jeu `While(!done)` .
+Est **l'appel** de la fonction `afficher();` 
+
+dans **la boucle principale** du jeu `While(!done)` .
 
 ```c
 freememory();
 
 ```
-Est **l'appel** de la fonction`freememory();` avant la sortie du programme.
+Est **l'appel** de la fonction`freememory();` 
+
+avant la sortie du programme.
 
 ## Makefile
 
